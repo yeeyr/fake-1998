@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="30" height="13" viewBox="0 0 30 13">
+  <rect width="30" height="13" rx="2" fill="#ff0000"><animate attributeName="fill" values="#ff0000;#ff9900;#ff0000" dur="0.7s" repeatCount="indefinite"/></rect>
+  <text x="15" y="10" text-anchor="middle" font-family="Arial,sans-serif" font-size="9" font-weight="bold" fill="#fff">NEW</text>
+</svg>

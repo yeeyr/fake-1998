@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="240" viewBox="0 0 320 240">
+<defs><filter id="grain"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="7"/><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncA type="table" tableValues="0 0.18"/></feComponentTransfer><feComposite in2="SourceGraphic" operator="in"/><feBlend in="SourceGraphic" mode="multiply"/></filter><radialGradient id="vig" cx="0.5" cy="0.5" r="0.75"><stop offset="0.6" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity="0.45"/></radialGradient>
+<linearGradient id="s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a8c8e0"/><stop offset="1" stop-color="#e8eef0"/></linearGradient></defs>
+<g filter="url(#grain)">
+<rect width="320" height="240" fill="url(#s)"/>
+<path d="M0 110 Q60 70 120 104 Q170 80 230 106 Q280 90 320 108 L320 130 L0 130Z" fill="#6a8a70"/>
+<rect y="126" width="320" height="114" fill="#3f7090"/>
+<path d="M0 146 q20 -3 40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0" fill="none" stroke="#fff" opacity="0.35"/>
+<path d="M0 200 L170 170 L180 178 L0 214Z" fill="#8a8a80"/>
+<rect x="40" y="186" width="5" height="18" fill="#555"/><rect x="100" y="176" width="5" height="18" fill="#555"/>
+<g transform="translate(200 160)">
+<path d="M0 0 L90 0 L80 18 L8 18Z" fill="#f4f4f4" stroke="#444"/>
+<rect x="20" y="-18" width="40" height="18" fill="#fff" stroke="#444"/>
+<rect x="26" y="-13" width="8" height="7" fill="#7ab"/><rect x="40" y="-13" width="8" height="7" fill="#7ab"/>
+<text x="45" y="12" text-anchor="middle" font-family="Gulim,sans-serif" font-size="9" fill="#235">달무리호</text>
+</g>
+<text x="14" y="232" font-family="Gulim,sans-serif" font-size="11" fill="#fff">하루 한 번, 오후 두 시</text>
+</g>
+<rect width="320" height="240" fill="url(#vig)"/>
+<text x="212" y="26" font-family="'Courier New',monospace" font-size="15" font-weight="bold" fill="#ff8a1a" opacity="0.9" style="letter-spacing:2px">'98 7 2</text>
+</svg>

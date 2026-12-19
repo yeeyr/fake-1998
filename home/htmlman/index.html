@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="fake-url" content="http://home.nurimoa.net/~htmlman/">
+<title>왕초보 HTML 강좌</title>
+<link rel="stylesheet" href="../../assets/retro.css">
+<style>
+body { background: #ffffff url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="40" height="40"><text x="4" y="26" font-size="14" fill="%23eeeeee">&lt;/&gt;</text></svg>'); }
+.hl { background: #fff; border: 2px solid #008080; }
+.hl-h { background: #008080; color: #fff; padding: 8px; text-align: center; }
+.hl-h h1 { margin: 0; font-size: 22px; }
+.code { background: #000; color: #0f0; font: 13px "GulimChe", "굴림체", monospace; padding: 8px; white-space: pre-wrap; border: 2px inset #888; }
+.lesson { padding: 10px 14px; border-bottom: 2px dashed #8cc; line-height: 1.9; }
+.lesson h2 { font-size: 15px; color: #008080; margin: 0 0 6px; }
+.try { border: 1px solid #ccc; padding: 8px; background: #f8fff8; }
+</style>
+</head>
+<body>
+<br>
+<div class="wrap hl">
+<div class="hl-h"><h1>&lt;왕초보 HTML 강좌&gt;</h1><span class="small">누구나 30분이면 홈페이지 주인! - 강사: HTML맨</span></div>
+<p class="center small"><a href="#l1">1강 뼈대</a> | <a href="#l2">2강 글자 꾸미기</a> | <a href="#l3">3강 표로 배치하기</a> | <a href="#l4">4강 움직이는 글씨</a> | <a href="#l5">5강 숨은 글씨</a> | <a href="#l6">6강 소스 보기</a></p>
+
+<div class="lesson" id="l1"><h2>1강. 홈페이지의 뼈대</h2>
+홈페이지는 사실 그냥 글자로 된 파일이에요. 메모장을 열고 아래처럼 쓰고 <b>index.html</b>로 저장하면 끝!
+<div class="code">&lt;html&gt;
+&lt;head&gt;&lt;title&gt;나의 첫 홈페이지&lt;/title&gt;&lt;/head&gt;
+&lt;body&gt;
+안녕하세요! 제 홈페이지예요.
+&lt;/body&gt;
+&lt;/html&gt;</div>
+</div>
+
+<div class="lesson" id="l2"><h2>2강. 글자 꾸미기</h2>
+<div class="code">&lt;font color="red" size="5"&gt;빨간 큰 글씨&lt;/font&gt;
+&lt;b&gt;굵게&lt;/b&gt; &lt;i&gt;기울게&lt;/i&gt; &lt;u&gt;밑줄&lt;/u&gt;</div>
+<div class="try">결과: <span style="color:red;font-size:18px">빨간 큰 글씨</span> <b>굵게</b> <i>기울게</i> <u>밑줄</u></div>
+</div>
+
+<div class="lesson" id="l3"><h2>3강. 표로 배치하기</h2>
+요즘 멋진 홈페이지는 다 <b>table</b>로 칸을 나눠요. 왼쪽엔 메뉴, 오른쪽엔 내용! 테두리를 0으로 하면 표인 줄 아무도 몰라요.
+<div class="code">&lt;table border="0" width="780"&gt;
+&lt;tr&gt;&lt;td width="130"&gt;메뉴&lt;/td&gt;&lt;td&gt;내용&lt;/td&gt;&lt;/tr&gt;
+&lt;/table&gt;</div>
+</div>
+
+<div class="lesson" id="l4"><h2>4강. 움직이는 글씨</h2>
+<div class="code">&lt;marquee&gt;어서 오세요~ 방명록 꼭 써 주세요!&lt;/marquee&gt;
+&lt;blink&gt;깜빡깜빡&lt;/blink&gt;  ← 넷스케이프에서만 돼요</div>
+<div class="try"><div class="marq"><span>어서 오세요~ 방명록 꼭 써 주세요!</span></div><span class="blink">깜빡깜빡</span></div>
+</div>
+
+<div class="lesson" id="l5"><h2>5강. 숨은 글씨 만들기 ★인기★</h2>
+글자 색을 바탕색이랑 똑같이 하면 눈에 안 보여요! 친구한테만 알려 주는 비밀 메시지를 숨겨 보세요.
+<div class="code">&lt;body bgcolor="white"&gt;
+&lt;font color="white"&gt;여기 비밀이 있지롱&lt;/font&gt;</div>
+<div class="try">아래 빈칸을 마우스로 쭉 긁어 보세요 (휴대폰이면 꾹 눌러 보세요) ↓<br>
+<span style="color:#f8fff8">축하해요! 숨은 글씨를 찾았어요. 다른 홈페이지에도 이런 게 숨어 있을지 몰라요.</span></div>
+<p class="small gray">※ 이 강좌 보고 만든 홈페이지가 벌써 50개가 넘는대요. 그 홈페이지들 어딘가에도 숨은 글씨가 있겠죠? ^^</p>
+</div>
+
+<div class="lesson" id="l6"><h2>6강. 남의 홈페이지 소스 보기</h2>
+잘 만든 홈페이지를 보면 어떻게 만들었는지 궁금하죠? 익스플로러에서 <b>보기 → 소스</b>를 누르면 HTML이 다 보여요.<br>
+요즘 탐색기에서는 페이지에서 오른쪽 버튼 → <b>페이지 소스 보기</b>, 또는 <b>Ctrl + U</b>예요.<br>
+그리고 <b>&lt;!-- 이렇게 --&gt;</b> 쓴 글은 화면엔 안 나오고 소스에서만 보여요. 이걸 <b>주석</b>이라고 해요. 몰래 메모 남길 때 좋아요.
+<div class="code">&lt;!-- 이 글은 화면에 안 나와요. 소스 보기를 해야만 보여요 --&gt;</div>
+</div>
+
+<p class="center small">이 강좌를 본 사람 <span class="counter" data-key="htmlman" data-start="88120" data-width="6"></span>명<br>
+<span class="gray">질문은 방명록에… (방명록은 스팸 때문에 닫았어요 ㅠㅠ)</span></p>
+</div>
+<br>
+<script src="../../assets/common.js"></script>
+</body>
+</html>

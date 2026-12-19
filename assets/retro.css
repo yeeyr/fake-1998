@@ -1,0 +1,119 @@
+/* 1998 느낌 공용 스타일. 굴림 12px, 테이블 레이아웃, 800x600 기준 */
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  padding: 0;
+  font-family: "Gulim", "굴림", "GulimChe", "Dotum", "돋움", "AppleGothic", "Malgun Gothic", sans-serif;
+  font-size: 12px;
+  line-height: 1.5;
+  color: #000;
+  background: #fff;
+}
+a { color: #0000ee; }
+a:visited { color: #551a8b; }
+a:hover { color: #ff0000; }
+img { border: 0; max-width: 100%; height: auto; }
+table { border-collapse: collapse; font-size: 12px; }
+td, th { vertical-align: top; }
+hr { border: 0; border-top: 1px solid #999; border-bottom: 1px solid #fff; }
+.wrap { width: 780px; max-width: 100%; margin: 0 auto; box-sizing: border-box; }
+.small { font-size: 11px; }
+.gray { color: #666; }
+.center { text-align: center; }
+.right { text-align: right; }
+.bold { font-weight: bold; }
+.red { color: #cc0000; }
+.blue { color: #000099; }
+.blink { animation: f98blink 1s steps(1) infinite; }
+@keyframes f98blink { 50% { visibility: hidden; } }
+.rainbow { animation: f98rainbow 2s linear infinite; font-weight: bold; }
+@keyframes f98rainbow {
+  0% { color: #ff0000; } 17% { color: #ff9900; } 33% { color: #cccc00; }
+  50% { color: #00aa00; } 67% { color: #0066ff; } 83% { color: #9900cc; } 100% { color: #ff0000; }
+}
+.marq { overflow: hidden; white-space: nowrap; box-sizing: border-box; }
+.marq > span { display: inline-block; padding-left: 100%; animation: f98marq 22s linear infinite; }
+.marq.fast > span { animation-duration: 12s; }
+.marq:hover > span { animation-play-state: paused; }
+@keyframes f98marq { from { transform: translateX(0); } to { transform: translateX(-100%); } }
+
+/* 가짜 브라우저 막대 */
+.fb {
+  background: #c0c0c0;
+  border-bottom: 2px solid #808080;
+  font-size: 12px;
+  padding: 3px 4px;
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  color: #000;
+  font-family: "Gulim", "굴림", "Dotum", sans-serif;
+}
+.fb table { width: 100%; }
+.fb td { vertical-align: middle; white-space: nowrap; padding: 0 2px; }
+.fb .addr { width: 100%; }
+.fb input[type=text] {
+  width: 100%;
+  box-sizing: border-box;
+  font: 12px "GulimChe", "굴림체", monospace;
+  border: 2px inset #fff;
+  padding: 1px 3px;
+  background: #fff;
+  color: #000;
+}
+.btn98 {
+  background: #c0c0c0;
+  border: 2px outset #fff;
+  font: 12px "Gulim", "굴림", sans-serif;
+  padding: 1px 6px;
+  cursor: pointer;
+  color: #000;
+  text-decoration: none;
+  display: inline-block;
+}
+.btn98:active { border-style: inset; }
+.fb .title { font-weight: bold; color: #000080; }
+.fb .throb {
+  display: inline-block; width: 18px; height: 18px; vertical-align: middle;
+  background: #000080; color: #fff; font-weight: bold; text-align: center; line-height: 18px;
+  font-size: 11px;
+}
+.fb.loading .throb { animation: f98spin 0.6s linear infinite; }
+@keyframes f98spin { to { transform: rotate(360deg); } }
+.status98 {
+  background: #c0c0c0; border-top: 2px solid #fff; font-size: 11px; padding: 2px 6px; color: #000;
+}
+
+/* 방문자 카운터 */
+.counter { display: inline-block; vertical-align: middle; }
+.counter b {
+  display: inline-block; background: #000; color: #39ff14; font: bold 13px "Courier New", monospace;
+  width: 11px; text-align: center; margin-right: 1px; border: 1px solid #555;
+}
+.counter.red b { color: #ff3030; }
+
+/* 테두리 상자 */
+.box { border: 1px solid #999; padding: 6px; background: #fff; }
+.box-t { background: #336699; color: #fff; font-weight: bold; padding: 3px 6px; }
+.gb { border: 1px solid #aaa; margin: 0 0 8px 0; width: 100%; }
+.gb th { background: #e8e8f8; text-align: left; padding: 3px 6px; font-weight: normal; }
+.gb td { padding: 6px; }
+
+/* 게시판 */
+.board { width: 100%; }
+.board th { background: #dde4ee; border-top: 2px solid #336699; padding: 4px; font-weight: normal; }
+.board td { border-bottom: 1px dotted #bbb; padding: 4px; }
+.board tr:hover td { background: #f5f5dd; }
+
+/* 지원이 홈페이지 커서 별 */
+.trail { position: absolute; pointer-events: none; font-size: 12px; z-index: 99; color: #ffcc00; text-shadow: 0 0 2px #fff; }
+
+/* 휴대폰 */
+@media (max-width: 800px) {
+  body { font-size: 14px; }
+  table { font-size: 14px; }
+  .small { font-size: 12px; }
+  .stack, .stack > tbody, .stack > tbody > tr, .stack > tbody > tr > td { display: block; width: auto !important; }
+  .hide-m { display: none !important; }
+  .fb .label { display: none; }
+}

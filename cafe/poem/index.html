@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="fake-url" content="http://cafe.nurimoa.net/poemlove">
+<title>시를 쓰는 사람들 :: 누리모아 카페</title>
+<link rel="stylesheet" href="../../assets/retro.css">
+<style>
+body { background: #f4f8f0; }
+.cf { background: #fff; border: 1px solid #8a8; }
+.cf-h { background: linear-gradient(#5a8a4a, #3a6a2a); color: #fff; padding: 8px 10px; }
+.cf-h b { font-size: 18px; letter-spacing: 2px; }
+.cf-side { background: #eef5e8; border-right: 1px solid #ccdcc0; padding: 8px; }
+.cf-side a { display: block; padding: 2px 0; }
+.post { padding: 12px; line-height: 1.9; font-size: 13px; border: 1px solid #ccc; background: #fcfcf8; }
+.cmt td { padding: 4px 6px; border-bottom: 1px dotted #ccc; }
+.notice td { background: #fff8e0; }
+</style>
+</head>
+<body>
+<br>
+<div class="wrap cf">
+<div class="cf-h"><b>✒ 시를 쓰는 사람들</b> <span class="small">시는 잘 쓰는 사람보다 오래 쓰는 사람이 이깁니다</span></div>
+<table width="100%" class="stack"><tr>
+<td width="140" class="cf-side small">
+<b>시를 쓰는 사람들</b><br>
+<span class="gray">since 1998.03 · 회원 128</span><br>
+시삽: 연필깎이<br><br>
+<a href="index.html">▶ 자유 게시판</a>
+<a href="#" onclick="alert(&#39;회원만 볼 수 있습니다.&#39;);return false">▶ 정모 사진</a>
+<a href="#" onclick="alert(&#39;회원만 볼 수 있습니다.&#39;);return false">▶ 회원 명부</a>
+<br><a href="../index.html">카페 목록</a>
+</td>
+<td style="padding:8px">
+<p class="small"><b>자유 게시판</b> <span class="gray">(글을 쓰려면 로그인하세요)</span></p>
+<table class="board small" id="b"></table>
+<p class="center small">[1] <a href="#" onclick="alert('예전 글은 정리 중입니다.');return false">[2]</a> <a href="#" onclick="alert('예전 글은 정리 중입니다.');return false">[3]</a></p>
+</td></tr></table>
+</div>
+<br>
+<script src="../../data/cafe.js"></script>
+<script>
+var h = '<tr><th>번호</th><th>제목</th><th>글쓴이</th><th class="hide-m">날짜</th><th class="hide-m">조회</th></tr>';
+var list = CAFE.slice().sort(function (a, b) { return (b.notice ? 1 : 0) - (a.notice ? 1 : 0) || b.no - a.no; });
+list.forEach(function (p) {
+  h += '<tr' + (p.notice ? ' class="notice"' : '') + '><td class="center">' + (p.notice ? '공지' : p.no) + '</td>' +
+    '<td><a href="read.html?no=' + p.no + '">' + p.title + '</a>' + (p.cm.length ? ' <span class="red">[' + p.cm.length + ']</span>' : '') + '</td>' +
+    '<td>' + p.by + '</td><td class="hide-m">' + p.date + '</td><td class="hide-m center">' + p.hit + '</td></tr>';
+});
+document.getElementById('b').innerHTML = h;
+</script>
+<script src="../../assets/common.js"></script>
+</body>
+</html>

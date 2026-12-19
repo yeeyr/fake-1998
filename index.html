@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="fake-url" content="http://www.nurimoa.net/">
+<title>누리모아 - 세상의 모든 것을 누리다</title>
+<link rel="stylesheet" href="assets/retro.css">
+<style>
+body { background: #f0f0f0; }
+.page { background: #fff; border-left: 1px solid #ccc; border-right: 1px solid #ccc; }
+.top td { vertical-align: middle; }
+.sbox input[type=text] { width: 260px; max-width: 60vw; border: 2px inset #ddd; padding: 2px; font-size: 13px; }
+.menu { background: #ff8a00; background: linear-gradient(#ffb24a, #e86d00); }
+.menu a { color: #fff; font-weight: bold; text-decoration: none; padding: 5px 9px; display: inline-block; }
+.menu a:hover { background: #c45400; }
+.lt { background: #fff7e8; }
+.panel { border: 1px solid #f0b060; margin-bottom: 8px; }
+.panel .h { background: #ffe2b0; color: #8a3a00; font-weight: bold; padding: 3px 6px; border-bottom: 1px solid #f0b060; }
+.panel .b { padding: 6px; }
+.panel ol { margin: 0; padding-left: 20px; }
+.panel li { margin: 2px 0; }
+.news li { margin: 3px 0; }
+.up { color: #e00; font-size: 10px; }
+.hl { background: #fffbd0; border: 1px solid #e8d060; padding: 3px 6px; }
+.foot { background: #eee; border-top: 2px solid #ff8a00; }
+</style>
+</head>
+<body>
+<div class="wrap page">
+
+<table width="100%" class="top" style="padding:6px"><tr>
+<td width="230"><a href="index.html"><img src="assets/img/logo.svg" width="220" height="56" alt="누리모아"></a></td>
+<td class="sbox">
+<form action="search.html" method="get" style="margin:0">
+<select name="w" class="hide-m"><option>통합검색</option><option>홈페이지</option><option>뉴스</option><option>카페</option></select>
+<input type="text" name="q" placeholder="검색어를 입력하세요">
+<input type="submit" value="검색" class="btn98">
+</form>
+<div class="small gray">인기 검색어: <a href="search.html?q=은하특급">은하특급</a>, <a href="search.html?q=무료홈페이지">무료홈페이지</a>, <a href="search.html?q=HTML">HTML 배우기</a>, <a href="search.html?q=실종">실종</a>, <a href="search.html?q=밀레니엄버그">밀레니엄 버그</a></div>
+</td>
+</tr></table>
+
+<div class="menu small">
+<a href="news/index.html">뉴스</a><a href="cafe/index.html">카페</a><a href="home/index.html">무료홈페이지</a><a href="#" onclick="alert('누리모아 메일은 시스템 점검 중입니다.\n(12월 15일 오전 4시까지)');return false">메일</a><a href="telnet/index.html">PC통신 접속</a><a href="#unse">운세</a><a href="#" onclick="alert('채팅 서버에 접속자가 너무 많습니다.\n잠시 후 다시 시도해 주세요.');return false">채팅</a>
+</div>
+
+<div class="hl marq small"><span>
+<b>[속보]</b> <a href="news/view.html?id=981211">PC통신 동호회 여성 회원 쫓아다닌 30대 회사원 입건</a> &nbsp;★&nbsp;
+<a href="news/view.html?id=981203">연말 실직자 150만 명 넘을 듯</a> &nbsp;★&nbsp;
+<a href="news/view.html?id=981104">누리모아 홈, 무료 홈페이지 10만 개 돌파!</a> &nbsp;★&nbsp;
+누리모아 메일 용량 2MB → 5MB로 늘었습니다 &nbsp;★&nbsp;
+<a href="news/view.html?id=981022">'은하특급' 열풍</a>
+</span></div>
+
+<table width="100%" class="stack" style="margin-top:6px"><tr>
+
+<!-- 왼쪽 -->
+<td width="190" class="lt" style="padding:6px">
+<div class="panel"><div class="h">누리모아 로그인</div><div class="b small">
+<p style="margin:0 0 6px">메일과 홈페이지 관리는 로그인 후 쓸 수 있습니다.</p>
+<p class="red" style="margin:0">※ 로그인 서버 점검 중입니다.<br>12/15(화) 오전 4시까지</p>
+<p style="margin:6px 0 0"><a href="#" onclick="alert('점검 중에는 가입할 수 없습니다.');return false">회원가입</a> | <a href="#" onclick="alert('점검 중입니다.');return false">ID 찾기</a></p>
+</div></div>
+
+<div class="panel"><div class="h">인기 홈페이지 순위</div><div class="b small">
+<ol>
+<li><a href="home/eunha/index.html">은하특급 공식 팬클럽 ☆은하수☆</a></li>
+<li><a href="home/htmlman/index.html">왕초보 HTML 강좌</a></li>
+<li><a href="home/minkyu/index.html">누나를 찾습니다</a> <span class="up">▲급상승</span></li>
+<li><a href="home/pisces/index.html">물고기자리 수족관</a> <span class="up">▲급상승</span></li>
+<li><a href="#" onclick="alert('이 홈페이지는 용량 초과로 잠시 닫혔습니다.');return false">펜티엄 조립 완전정복</a></li>
+<li><a href="#" onclick="alert('이 홈페이지는 주인이 닫았습니다.');return false">우리 반 3학년 2반</a></li>
+</ol>
+<div class="right"><a href="home/index.html">더보기 ▶</a></div>
+</div></div>
+
+<div class="panel" id="unse"><div class="h">오늘의 별자리 운세</div><div class="b small">
+<select id="star" style="width:100%">
+<option value="">별자리를 고르세요</option>
+<option>물병자리</option><option>물고기자리</option><option>양자리</option><option>황소자리</option>
+<option>쌍둥이자리</option><option>게자리</option><option>사자자리</option><option>처녀자리</option>
+<option>천칭자리</option><option>전갈자리</option><option>사수자리</option><option>염소자리</option>
+</select>
+<p id="unsetxt" style="margin:6px 0 0">별자리를 고르면 오늘의 운세가 나와요.</p>
+</div></div>
+</td>
+
+<!-- 가운데 -->
+<td style="padding:6px 8px">
+<div class="panel" style="border-color:#99b"><div class="h" style="background:#e3e8f6;color:#003;border-color:#99b">주요 뉴스 <span class="small gray" style="font-weight:normal">1998.12.14 (월)</span></div><div class="b">
+<ul class="news small" id="news" style="margin:0;padding-left:16px"></ul>
+<div class="right small"><a href="news/index.html">뉴스 더보기 ▶</a></div>
+</div></div>
+
+<div class="panel" style="border-color:#8b8"><div class="h" style="background:#e3f3e3;color:#030;border-color:#8b8">추천 카페</div><div class="b small">
+<table width="100%">
+<tr><td>• <a href="cafe/poem/index.html">시를 쓰는 사람들</a> <span class="gray">- 자작시, 시 읽기 모임</span></td></tr>
+<tr><td>• <a href="cafe/index.html">PC 조립 동호회 '쿨러'</a> <span class="gray">- 펜티엄II 정보 공유</span></td></tr>
+<tr><td>• <a href="cafe/index.html">영화가 좋아</a> <span class="gray">- 비디오 대여점 신작 리뷰</span></td></tr>
+<tr><td>• <a href="cafe/index.html">IMF 이겨내기</a> <span class="gray">- 실직, 재취업 정보 나눔</span></td></tr>
+</table>
+</div></div>
+
+<div class="panel" style="border-color:#c9c"><div class="h" style="background:#f6e6f6;color:#505;border-color:#c9c">새로 생긴 홈페이지 <img src="assets/img/new.svg" width="30" height="13" alt="new" style="vertical-align:middle"></div><div class="b small">
+<a href="home/minkyu/index.html">누나를 찾습니다</a> · <a href="home/dalmuri/index.html">달무리섬 이야기</a> · <a href="home/blackcat/index.html">검은고양이의 밤</a> · <a href="home/index.html">그 밖의 홈페이지 ▶</a>
+</div></div>
+
+<div class="panel"><div class="h">오늘의 유머</div><div class="b small">
+<p style="margin:0"><b>Q.</b> 컴퓨터가 제일 싫어하는 술은?<br>
+<b>A.</b> <span id="humor" style="background:#000;color:#000;cursor:pointer" title="마우스로 긁어 보세요">버그주 (Bug酒)… 죄송합니다</span>
+<span class="gray">(답은 검은 칸을 마우스로 긁어 보세요)</span></p>
+</div></div>
+</td>
+
+<!-- 오른쪽 -->
+<td width="170" style="padding:6px" class="small">
+<div class="panel" style="border-color:#7ab"><div class="h" style="background:#e0f0f8;color:#035;border-color:#7ab">오늘의 날씨</div><div class="b">
+서울 맑음 <b>-2℃ / 6℃</b><br>
+목포 흐림 <b>1℃ / 8℃</b><br>
+<span class="gray">서해 먼바다 물결 2~3m, 여객선 운항에 참고하세요.</span>
+</div></div>
+
+<div class="panel" style="border-color:#aaa"><div class="h" style="background:#eee;color:#333;border-color:#aaa">설문조사</div><div class="b">
+<form id="poll" style="margin:0">
+밀레니엄 버그(Y2K), 걱정되세요?<br>
+<label><input type="radio" name="p" value="0"> 은행 돈이 날아갈까 봐</label><br>
+<label><input type="radio" name="p" value="1"> 비행기가 떨어질까 봐</label><br>
+<label><input type="radio" name="p" value="2"> 별일 없을 것 같다</label><br>
+<label><input type="radio" name="p" value="3"> 밀레니엄 버그가 뭐죠?</label><br>
+<input type="submit" value="투표" class="btn98">
+</form>
+<div id="pollres"></div>
+</div></div>
+
+<div class="panel" style="border-color:#aaa"><div class="h" style="background:#eee;color:#333;border-color:#aaa">환율 · 증시</div><div class="b">
+미국 달러 1,212.50<br>일본 엔(100) 1,041.30<br>종합주가 <span class="red">▲</span> 531.72
+</div></div>
+
+<div class="center">오늘 방문자<br><span class="counter" data-key="portal" data-start="183470" data-width="7"></span></div>
+</td>
+
+</tr></table>
+
+<div class="foot small center" style="padding:8px">
+<a href="#" onclick="alert('준비 중입니다.');return false">회사소개</a> | <a href="#" onclick="alert('준비 중입니다.');return false">광고안내</a> | <a href="#" onclick="alert('준비 중입니다.');return false">제휴문의</a> | <a href="#" onclick="alert('준비 중입니다.');return false">개인정보보호정책</a><br>
+Copyright ⓒ 1998 NURIMOA Corp. All rights reserved.<br>
+이 화면은 800x600, 익스플로러 4.0 이상에 맞춰져 있습니다. 넷스케이프에서는 일부가 깨져 보일 수 있습니다.<br>
+<span class="gray">※ 이 사이트의 누리모아, 새벽별통신과 모든 인물·단체·사건은 지어낸 것입니다.</span>
+</div>
+
+</div>
+<script src="data/news.js"></script>
+<script>
+var nh = '';
+NEWS.slice(0, 6).forEach(function (n) {
+  nh += '<li><span class="gray">[' + n.sec + ']</span> <a href="news/view.html?id=' + n.id + '">' + n.title + '</a></li>';
+});
+document.getElementById('news').innerHTML = nh;
+
+var UNSE = {
+  '물병자리': '오래 연락 없던 사람에게서 소식이 올 수 있어요. 행운의 색은 남색.',
+  '물고기자리': '떠나고 싶은 마음이 강해지는 날. 바다 쪽이 길해요. 행운의 숫자는 17.',
+  '양자리': '서두르면 일을 그르칩니다. 점심은 따뜻한 국물로.',
+  '황소자리': '돈 쓸 일이 생기지만 아깝지 않은 지출이에요.',
+  '쌍둥이자리': '말 한마디가 오해를 풉니다. 먼저 삐삐를 쳐 보세요.',
+  '게자리': '집에 있는 게 최고인 날. 비디오 한 편 어때요?',
+  '사자자리': '주목받는 하루. 단, 사진은 조심해서 올리세요.',
+  '처녀자리': '정리 정돈이 행운을 부릅니다. 컴퓨터 폴더도 정리해 보세요.',
+  '천칭자리': '두 갈래 길에서 고민. 오른쪽이 정답일지도.',
+  '전갈자리': '숨겨 둔 비밀이 드러날 수 있어요. 비밀번호를 바꿔 두세요.',
+  '사수자리': '먼 곳의 소식이 들려옵니다. 지도를 펼쳐 보세요.',
+  '염소자리': '꾸준함이 빛을 보는 날. 포기하지 마세요.'
+};
+document.getElementById('star').onchange = function () {
+  document.getElementById('unsetxt').innerHTML = this.value ? '<b>' + this.value + '</b>: ' + UNSE[this.value] : '별자리를 고르면 오늘의 운세가 나와요.';
+};
+document.getElementById('humor').onclick = function () { this.style.color = '#fff'; };
+document.getElementById('poll').onsubmit = function (e) {
+  e.preventDefault();
+  var r = [31, 12, 22, 35];
+  var c = this.querySelector('input:checked');
+  if (!c) { alert('항목을 골라 주세요.'); return; }
+  r[+c.value] += 1;
+  var labels = ['은행 돈', '비행기', '별일 없음', '그게 뭐죠'], h = '<br>';
+  r.forEach(function (v, i) {
+    h += labels[i] + ' ' + v + '%<br><div style="background:#36c;height:6px;width:' + v * 1.4 + 'px"></div>';
+  });
+  document.getElementById('pollres').innerHTML = h + '<span class="gray">(참여 8,215명)</span>';
+  this.style.display = 'none';
+};
+</script>
+<script src="assets/common.js"></script>
+</body>
+</html>

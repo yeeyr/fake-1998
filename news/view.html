@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="fake-url" content="http://news.nurimoa.net/view.asp" data-q="1">
+<title>누리모아 뉴스</title>
+<link rel="stylesheet" href="../assets/retro.css">
+<style>
+.nhead { background: #003366; color: #fff; padding: 6px 10px; }
+.nhead b { font-size: 20px; letter-spacing: 2px; }
+h1 { font-size: 18px; margin: 14px 0 4px; font-family: "Batang", "바탕", serif; }
+.art p { font-size: 14px; line-height: 1.8; text-indent: 0.6em; margin: 0 0 12px; font-family: "Batang", "바탕", serif; }
+.side td { padding: 3px 0; border-bottom: 1px dotted #ccc; }
+</style>
+</head>
+<body>
+<div class="wrap">
+<table width="100%" class="nhead"><tr>
+<td><a href="../index.html"><img src="../assets/img/logo.svg" width="150" alt="누리모아" style="background:#fff;border:1px solid #fff"></a></td>
+<td class="right"><b>뉴스</b><br><span class="small"><a href="index.html" style="color:#fff">기사 목록</a></span></td>
+</tr></table>
+<table width="100%" class="stack"><tr>
+<td style="padding:0 12px 0 6px">
+<div id="art" class="art"></div>
+</td>
+<td width="200" class="small" style="border-left:1px solid #ccc;padding-left:8px">
+<br><b>많이 본 기사</b>
+<table width="100%" class="side" id="side"></table>
+</td>
+</tr></table>
+<p class="small gray center">무단 전재 및 재배포 금지 · 이 사이트의 기사, 인물, 단체는 모두 지어낸 것입니다.</p>
+</div>
+<script src="../assets/common.js"></script>
+<script src="../data/news.js"></script>
+<script>
+var id = F98.q('id') || NEWS[0].id, n = null;
+NEWS.forEach(function (x) { if (x.id === id) n = x; });
+var a = document.getElementById('art');
+if (!n) {
+  a.innerHTML = '<h1>해당 기사를 찾을 수 없습니다.</h1><p>삭제되었거나 주소가 잘못되었습니다.</p>';
+} else {
+  document.title = n.title + ' - 누리모아 뉴스';
+  a.innerHTML = '<div class="small gray">[' + n.sec + '] ' + n.src + '</div><h1>' + n.title + '</h1>' +
+    '<div class="small gray">입력 ' + n.date + '</div><hr>' +
+    n.body.map(function (p) { return '<p>' + p.replace(/\((home\.nurimoa\.net\/~[a-z]+)\)/g, '(<a href="#" onclick="location.href=F98.resolve(\'$1\');return false">$1</a>)') + '</p>'; }).join('') +
+    '<p class="small gray" style="text-indent:0">ⓒ ' + n.src + '</p>';
+}
+var s = '';
+NEWS.slice(0, 6).forEach(function (x, i) { s += '<tr><td>' + (i + 1) + '. <a href="view.html?id=' + x.id + '">' + x.title + '</a></td></tr>'; });
+document.getElementById('side').innerHTML = s;
+</script>
+</body>
+</html>

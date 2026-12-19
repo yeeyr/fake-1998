@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="120" height="40" viewBox="0 0 120 40">
+  <defs><pattern id="s" width="16" height="16" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="16" fill="#000"/><rect x="8" width="8" height="16" fill="#ffd400"/></pattern></defs>
+  <rect width="120" height="40" fill="url(#s)">
+    <animate attributeName="x" values="0;0" dur="1s"/>
+  </rect>
+  <rect x="6" y="8" width="108" height="24" fill="#ffd400" stroke="#000" stroke-width="2"/>
+  <text x="60" y="25" text-anchor="middle" font-family="Gulim,Dotum,sans-serif" font-size="13" font-weight="bold" fill="#000">공 사 중
+    <animate attributeName="fill" values="#000;#d00;#000" dur="0.8s" repeatCount="indefinite"/>
+  </text>
+  <g transform="translate(100 20)"><circle r="4" fill="#ff3300"><animate attributeName="opacity" values="1;0.1;1" dur="0.6s" repeatCount="indefinite"/></circle></g>
+  <g transform="translate(20 20)"><circle r="4" fill="#ff3300"><animate attributeName="opacity" values="0.1;1;0.1" dur="0.6s" repeatCount="indefinite"/></circle></g>
+</svg>

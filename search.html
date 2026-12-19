@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="fake-url" content="http://www.nurimoa.net/search" data-q="1">
+<title>누리모아 검색</title>
+<link rel="stylesheet" href="assets/retro.css">
+<style>
+.res { margin: 0 0 14px 0; }
+.res a.t { font-size: 14px; font-weight: bold; }
+.res .u { color: #008000; font-size: 11px; }
+.res .d { color: #333; }
+mark { background: #ff9; }
+.tabs a { padding: 3px 8px; }
+</style>
+</head>
+<body>
+<div class="wrap" style="padding:6px">
+<table width="100%"><tr>
+<td width="160" style="vertical-align:middle"><a href="index.html"><img src="assets/img/logo.svg" width="150" alt="누리모아"></a></td>
+<td style="vertical-align:middle">
+<form action="search.html" method="get" style="margin:0">
+<input type="text" name="q" id="q" style="width:260px;max-width:55vw;padding:2px;border:2px inset #ddd;font-size:13px">
+<input type="submit" value="검색" class="btn98">
+</form>
+</td></tr></table>
+<div class="tabs small" style="background:#ffe2b0;padding:3px;border-bottom:2px solid #ff8a00"><b>통합검색</b> <a href="#">홈페이지</a> <a href="#">뉴스</a> <a href="#">카페</a> <a href="#">사이트</a></div>
+<div id="out" style="padding:10px 4px"></div>
+<p class="small gray center">누리모아 검색은 등록된 사이트와 누리모아 서비스 안의 글만 찾습니다.</p>
+</div>
+<script src="data/search.js"></script>
+<script src="assets/common.js"></script>
+<script>
+(function () {
+  var q = (F98.q('q') || '').trim(), out = document.getElementById('out');
+  document.getElementById('q').value = q;
+  if (!q) { out.innerHTML = '검색어를 입력하세요.'; return; }
+  document.title = q + ' - 누리모아 검색';
+  var words = q.toLowerCase().replace(/\s+/g, ' ').split(' ');
+  var norm = q.toLowerCase().replace(/\s+/g, '');
+  var hits = [];
+  INDEX.forEach(function (it) {
+    var hay = (it.t + ' ' + it.k + ' ' + it.d + ' ' + it.f).toLowerCase(), hayN = hay.replace(/\s+/g, ''), score = 0;
+    words.forEach(function (w) { if (w && hay.indexOf(w) >= 0) score += 2; });
+    if (hayN.indexOf(norm) >= 0) score += 3;
+    if (it.t.toLowerCase().indexOf(norm) >= 0) score += 3;
+    if (score) hits.push({ it: it, s: score });
+  });
+  hits.sort(function (a, b) { return b.s - a.s; });
+  function mark(s) {
+    s = F98.esc(s);
+    words.forEach(function (w) { if (w.length > 0) s = s.split(F98.esc(w)).join('<mark>' + F98.esc(w) + '</mark>'); });
+    return s;
+  }
+  var h = '<p class="small">\'<b>' + F98.esc(q) + '</b>\' 검색 결과 <b>' + hits.length + '</b>건</p>';
+  if (!hits.length) {
+    var tip = NOHIT[norm];
+    h += '<p>\'' + F98.esc(q) + '\'에 대한 검색 결과가 없습니다.</p>' +
+      (tip ? '<p class="box small">' + tip + '</p>' : '<ul class="small"><li>단어의 철자가 정확한지 확인해 보세요.</li><li>한글을 영어로 쓰지 않았는지(한/영 키) 확인해 보세요.</li><li>더 일반적인 검색어로 다시 검색해 보세요.</li></ul>');
+  }
+  hits.forEach(function (x) {
+    var it = x.it;
+    h += '<div class="res"><a class="t" href="' + it.u + '">' + mark(it.t) + '</a><br><span class="d">' + mark(it.d) + '</span><br><span class="u">http://' + it.f + '</span></div>';
+  });
+  out.innerHTML = h;
+})();
+</script>
+</body>
+</html>

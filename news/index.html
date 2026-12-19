@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="fake-url" content="http://news.nurimoa.net/">
+<title>누리모아 뉴스</title>
+<link rel="stylesheet" href="../assets/retro.css">
+<style>
+body { background: #fff; }
+.nhead { background: #003366; color: #fff; padding: 6px 10px; }
+.nhead b { font-size: 20px; letter-spacing: 2px; }
+.sec { background: #e6eef8; padding: 4px 10px; border-bottom: 1px solid #99b; }
+.list td { padding: 6px 4px; border-bottom: 1px dotted #aaa; }
+.list .t a { font-weight: bold; font-size: 13px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+<table width="100%" class="nhead"><tr>
+<td><a href="../index.html"><img src="../assets/img/logo.svg" width="150" alt="누리모아" style="background:#fff;border:1px solid #fff"></a></td>
+<td class="right"><b>뉴스</b><br><span class="small">1998년 12월 14일 월요일</span></td>
+</tr></table>
+<div class="sec small">
+<a href="#">정치</a> | <a href="#">경제</a> | <a href="#">사회</a> | <a href="#">생활</a> | <a href="#">IT</a> | <a href="#">스포츠</a> | <a href="#">연예</a>
+&nbsp; <span class="gray">※ 기사 제공: 한빛일보, 누리모아 뉴스</span>
+</div>
+<br>
+<table width="100%" class="list" id="list"></table>
+<br>
+<p class="small gray center">누리모아 뉴스의 모든 기사는 저작권법의 보호를 받습니다. 무단 전재 및 재배포 금지.<br>
+(이 사이트의 기사, 인물, 단체는 모두 지어낸 것입니다.)</p>
+</div>
+<script src="../data/news.js"></script>
+<script>
+var h = '';
+NEWS.forEach(function (n) {
+  h += '<tr><td class="small gray" width="110">' + n.date.slice(0, 10) + '<br>[' + n.sec + ']</td>' +
+    '<td class="t"><a href="view.html?id=' + n.id + '">' + n.title + '</a><br><span class="small gray">' +
+    n.body[0].slice(0, 70) + '…</span></td></tr>';
+});
+document.getElementById('list').innerHTML = h;
+</script>
+<script src="../assets/common.js"></script>
+</body>
+</html>

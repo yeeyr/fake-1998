@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="fake-url" content="http://cafe.nurimoa.net/poemlove/read.cgi" data-q="1">
+<title>시를 쓰는 사람들 :: 누리모아 카페</title>
+<link rel="stylesheet" href="../../assets/retro.css">
+<style>
+body { background: #f4f8f0; }
+.cf { background: #fff; border: 1px solid #8a8; }
+.cf-h { background: linear-gradient(#5a8a4a, #3a6a2a); color: #fff; padding: 8px 10px; }
+.cf-h b { font-size: 18px; letter-spacing: 2px; }
+.cf-side { background: #eef5e8; border-right: 1px solid #ccdcc0; padding: 8px; }
+.cf-side a { display: block; padding: 2px 0; }
+.post { padding: 12px; line-height: 1.9; font-size: 13px; border: 1px solid #ccc; background: #fcfcf8; }
+.cmt td { padding: 4px 6px; border-bottom: 1px dotted #ccc; }
+.notice td { background: #fff8e0; }
+</style>
+</head>
+<body>
+<br>
+<div class="wrap cf">
+<div class="cf-h"><b>✒ 시를 쓰는 사람들</b> <span class="small">자유 게시판</span></div>
+<table width="100%" class="stack"><tr>
+<td width="140" class="cf-side small">
+<b>시를 쓰는 사람들</b><br>
+<span class="gray">since 1998.03 · 회원 128</span><br>
+시삽: 연필깎이<br><br>
+<a href="index.html">▶ 자유 게시판</a>
+<a href="#" onclick="alert(&#39;회원만 볼 수 있습니다.&#39;);return false">▶ 정모 사진</a>
+<a href="#" onclick="alert(&#39;회원만 볼 수 있습니다.&#39;);return false">▶ 회원 명부</a>
+<br><a href="../index.html">카페 목록</a>
+</td>
+<td style="padding:8px" id="art"></td>
+</tr></table>
+</div>
+<br>
+<script src="../../assets/common.js"></script>
+<script src="../../data/cafe.js"></script>
+<script>
+var PROFILE = {
+  '등대지기': '<a href="../../home/dalmuri/index.html">[홈]</a>',
+  '물고기': '<a href="../../home/pisces/index.html">[홈]</a>',
+  '검은고양이': '<a href="../../home/blackcat/index.html">[홈]</a> <span class="gray">(탈퇴)</span>'
+};
+var no = parseInt(F98.q('no') || '0', 10), p = null, idx = -1;
+var sorted = CAFE.filter(function (x) { return !x.notice || x.no === 1 || x.no === 31; }).sort(function (a, b) { return b.no - a.no; });
+CAFE.forEach(function (x) { if (x.no === no) p = x; });
+var a = document.getElementById('art');
+if (!p) {
+  a.innerHTML = '<p>삭제되었거나 없는 글입니다.</p><p><a href="index.html">목록으로</a></p>';
+} else {
+  document.title = p.title + ' :: 시를 쓰는 사람들';
+  sorted.forEach(function (x, i) { if (x.no === no) idx = i; });
+  var prev = sorted[idx + 1], next = sorted[idx - 1];
+  var cm = '';
+  p.cm.forEach(function (c) { cm += '<tr><td width="90"><b>' + c[0] + '</b></td><td>' + c[1] + '</td></tr>'; });
+  a.innerHTML =
+    '<table width="100%" class="small" style="background:#eef5e8;border-top:2px solid #5a8a4a"><tr><td style="padding:4px 6px"><b>' + p.title + '</b></td></tr>' +
+    '<tr><td style="padding:2px 6px" class="gray">글쓴이: <b style="color:#000">' + p.by + '</b> ' + (PROFILE[p.by] || '') + ' · ' + p.date + ' · 조회 ' + p.hit + '</td></tr></table>' +
+    '<div class="post">' + p.body + '</div>' +
+    '<p class="small"><b>댓글 ' + p.cm.length + '</b></p><table width="100%" class="cmt small">' + cm + '</table>' +
+    '<p class="small">' + (prev ? '<a href="read.html?no=' + prev.no + '">◀ 이전 글</a> | ' : '') + '<a href="index.html">목록</a>' + (next ? ' | <a href="read.html?no=' + next.no + '">다음 글 ▶</a>' : '') + '</p>';
+}
+</script>
+</body>
+</html>

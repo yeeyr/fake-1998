@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="240" viewBox="0 0 320 240">
+<defs><filter id="grain"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="7"/><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncA type="table" tableValues="0 0.18"/></feComponentTransfer><feComposite in2="SourceGraphic" operator="in"/><feBlend in="SourceGraphic" mode="multiply"/></filter><radialGradient id="vig" cx="0.5" cy="0.5" r="0.75"><stop offset="0.6" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity="0.45"/></radialGradient>
+<linearGradient id="s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7ec4f0"/><stop offset="1" stop-color="#d8f0ff"/></linearGradient>
+<linearGradient id="w" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1f6ea8"/><stop offset="1" stop-color="#4fb0c8"/></linearGradient>
+</defs>
+<g filter="url(#grain)">
+<rect width="320" height="120" fill="url(#s)"/>
+<ellipse cx="70" cy="40" rx="40" ry="10" fill="#fff" opacity="0.8"/><ellipse cx="100" cy="34" rx="26" ry="9" fill="#fff" opacity="0.8"/>
+<ellipse cx="240" cy="56" rx="34" ry="7" fill="#fff" opacity="0.7"/>
+<rect y="116" width="320" height="70" fill="url(#w)"/>
+<path d="M0 130 q20 -4 40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0" fill="none" stroke="#fff" opacity="0.5"/>
+<path d="M0 150 q20 -5 40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0" fill="none" stroke="#fff" opacity="0.4"/>
+<path d="M0 186 Q80 168 160 180 T320 172 L320 240 L0 240Z" fill="#e8d6a8"/>
+<path d="M0 186 Q80 168 160 180 T320 172" fill="none" stroke="#fff" stroke-width="4" opacity="0.8"/>
+<path d="M210 90 l18 -4 l2 26 l-22 0z" fill="#888"/><rect x="218" y="80" width="6" height="12" fill="#c33"/>
+<!-- 모래 위 글씨 -->
+<text x="70" y="222" font-family="Gulim,sans-serif" font-size="18" fill="#a88a50" transform="rotate(-4 70 222)">지원 ♡ 바다</text>
+</g>
+<rect width="320" height="240" fill="url(#vig)"/>
+<text x="212" y="228" font-family="'Courier New',monospace" font-size="15" font-weight="bold" fill="#ff8a1a" opacity="0.9" style="letter-spacing:2px">'97 8 3</text>
+</svg>

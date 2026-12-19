@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="fake-url" content="telnet://saebyeok.net">
+<title>새벽별통신 - 웹 텔넷 접속</title>
+<link rel="stylesheet" href="../assets/retro.css">
+<style>
+body { background: #202020; }
+.win { width: 780px; max-width: 100%; margin: 10px auto; border: 2px outset #c0c0c0; background: #c0c0c0; box-sizing: border-box; }
+.win .tb { background: linear-gradient(90deg, #000080, #1084d0); color: #fff; font-weight: bold; padding: 2px 6px; font-size: 12px; }
+.term {
+  background: #0000a8; color: #e8e8e8; height: 470px; overflow-y: auto; padding: 6px 8px; box-sizing: border-box;
+  font: 14px/1.35 "GulimChe", "굴림체", "DotumChe", "돋움체", "D2Coding", "Nanum Gothic Coding", monospace;
+  white-space: pre-wrap; word-break: break-all; cursor: text; border: 2px inset #888;
+}
+.term .y { color: #ffff55; } .term .c { color: #55ffff; } .term .w { color: #fff; font-weight: bold; }
+.term .g { color: #aaaaaa; } .term .r { color: #ff5555; } .term .m { color: #ff55ff; }
+.term .inv { background: #aaaaaa; color: #0000a8; }
+.inrow { display: flex; background: #0000a8; padding: 4px 8px; border: 2px inset #888; border-top: 0; align-items: center; }
+.inrow span { color: #ffff55; font: 14px "GulimChe", "굴림체", monospace; white-space: pre; }
+.inrow input { flex: 1; background: transparent; border: 0; outline: 0; color: #fff; font: 14px "GulimChe", "굴림체", monospace; caret-color: #ffff55; min-width: 0; }
+.keys { padding: 4px; font-size: 12px; }
+.keys a { margin: 2px; }
+.help98 { color: #ddd; width: 780px; max-width: 100%; margin: 0 auto; font-size: 11px; padding: 0 4px; box-sizing: border-box; }
+@media (max-width: 800px) { .term { height: 60vh; font-size: 12px; } .inrow span, .inrow input { font-size: 16px; } }
+</style>
+</head>
+<body>
+<div class="win">
+<div class="tb">새벽별통신 - 웹 텔넷 (28800bps)</div>
+<div class="term" id="term"></div>
+<form class="inrow" id="f"><span id="pr">&gt; </span><input id="in" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="send"></form>
+<div class="keys">
+<a href="#" class="btn98" data-k="P">P 앞으로</a><a href="#" class="btn98" data-k="T">T 처음</a><a href="#" class="btn98" data-k="H">H 도움말</a><a href="#" class="btn98" data-k="X">X 끝</a>
+</div>
+</div>
+<p class="help98">처음이면 이용자 ID에 <b>GUEST</b>를 넣으세요. 메뉴 번호나 명령을 치고 엔터. 모르면 H.</p>
+<script src="../data/telnet.js"></script>
+<script>
+(function () {
+  var T = document.getElementById('term'), IN = document.getElementById('in'), PR = document.getElementById('pr');
+  var queue = [], busy = false, state = 'off', stack = [], user = null, loginId = null;
+
+  function esc(s) { return String(s).replace(/[&<>]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]; }); }
+  // 줄 넣기: [텍스트, 색] 또는 문자열
+  function out(lines, delay) {
+    if (!Array.isArray(lines)) lines = [lines];
+    lines.forEach(function (l) { queue.push({ l: l, d: delay == null ? 12 : delay }); });
+    pump();
+  }
+  function pump() {
+    if (busy) return;
+    var it = queue.shift();
+    if (!it) return;
+    busy = true;
+    var div = document.createElement('div');
+    var l = it.l;
+    if (Array.isArray(l)) div.innerHTML = l[0] === '' ? '&nbsp;' : '<span class="' + l[1] + '">' + esc(l[0]) + '</span>';
+    else div.innerHTML = l === '' ? '&nbsp;' : esc(l);
+    T.appendChild(div);
+    T.scrollTop = T.scrollHeight;
+    setTimeout(function () { busy = false; pump(); }, it.d);
+  }
+  function cls() { T.innerHTML = ''; }
+  function prompt(p) { PR.textContent = p; }
+  function line(ch, n) { var s = ''; for (var i = 0; i < (n || 60); i++) s += ch; return s; }
+  function pad(s, n) { s = String(s); var w = 0; for (var i = 0; i < s.length; i++) w += s.charCodeAt(i) > 255 ? 2 : 1; while (w < n) { s += ' '; w++; } return s; }
+  function padL(s, n) { s = String(s); while (s.length < n) s = ' ' + s; return s; }
+
+  // ---------- 화면들
+  var SCREENS = {
+    main: function () {
+      out([['', ''], [line('═'), 'c'], ['        ☆ 새 벽 별 통 신 ☆   주 메 뉴', 'y'], [line('═'), 'c'],
+        '  1. 새벽별 소식          2. 동호회',
+        '  3. 자료실              4. 이용자 찾기',
+        '  5. 대화실              0. 접속 끝',
+        [line('─'), 'c'],
+        ['  번호를 누르거나 명령을 치세요. (H: 도움말)', 'g']]);
+    },
+    news: function () {
+      out([['', ''], ['[새벽별 소식]', 'y'], [' 번호  날짜      제목', 'w'], [line('─'), 'c']]);
+      SB.news.forEach(function (n) { out(padL(n.no, 4) + '  ' + n.date + '  ' + n.title); });
+      out([[line('─'), 'c'], ['  읽을 글 번호를 치세요. (P: 앞으로)', 'g']]);
+    },
+    clubs: function () {
+      out([['', ''], ['[동호회 목록]', 'y'], [line('─'), 'c']]);
+      SB.clubs.forEach(function (c, i) {
+        out(padL(i + 1, 3) + '. ' + pad(c.name, 16) + c.desc + (c.open ? '' : '  (회원 전용)'));
+      });
+      out([[line('─'), 'c'], ['  번호를 치거나 GO 이름 (예: GO 시나브로)', 'g']]);
+    },
+    sina: function () {
+      out([['', ''], [line('═'), 'm'], ['   시 나 브 로   - 모르는 사이에 조금씩 -', 'y'], [line('═'), 'm']]);
+      SB.sina.boards.forEach(function (b, i) { out('  ' + (i + 1) + '. ' + b.name); });
+      out([[line('─'), 'm'], ['  손님은 읽기만 할 수 있습니다. 번호를 치세요.', 'g']]);
+    },
+    board: function (bi) {
+      var b = SB.sina.boards[bi];
+      out([['', ''], ['[시나브로] ' + b.name, 'y'], [' 번호  ID        대화명      날짜      제목', 'w'], [line('─'), 'c']]);
+      b.posts.forEach(function (p) {
+        out(padL(p.no, 4) + '  ' + pad(p.id, 10) + pad(p.nick, 12) + p.date + '  ' + p.title);
+      });
+      out([[line('─'), 'c'], ['  읽을 글 번호를 치세요. (P: 앞으로)', 'g']]);
+    },
+    post: function (p, where) {
+      out([['', ''], [line('─'), 'c'],
+        ['제목 : ' + p.title, 'w'],
+        '올린이: ' + p.id + (p.nick ? ' (' + p.nick + ')' : '') + '    ' + p.date + '    ' + p.body.length + '줄',
+        [line('─'), 'c']]);
+      out(p.body);
+      out([[line('─'), 'c'], ['  P: 목록으로   ID ' + p.id + ': 올린이 정보', 'g']]);
+    },
+    files: function () {
+      out([['', ''], ['[자료실]', 'y'], [' 번호  파일이름      크기     날짜      설명', 'w'], [line('─'), 'c']]);
+      SB.files.forEach(function (f, i) { out(padL(i + 1, 4) + '  ' + pad(f.name, 14) + padL(f.size, 7) + '  ' + f.date + '  ' + f.title); });
+      out([[line('─'), 'c'], ['  번호를 치면 내용을 봅니다. (P: 앞으로)', 'g']]);
+    },
+    finduser: function () {
+      out([['', ''], ['[이용자 찾기]', 'y'], ['  찾을 ID를 치세요. (P: 앞으로)', 'g']]);
+    },
+    chat: function () {
+      out([['', ''], ['[대화실]  1번방 "새벽에 시 한 줄" (2명)', 'y'], [line('─'), 'c']]);
+      out(SB.chat.map(function (c) { return c; }), 500);
+      out([[line('─'), 'c'], ['  손님은 대화에 낄 수 없습니다. (P: 앞으로)', 'r']], 300);
+    }
+  };
+
+  function go(name, arg, push) {
+    if (push !== false) stack.push(cur);
+    cur = { n: name, a: arg };
+    if (name === 'post') SCREENS.post(arg.p);
+    else if (name === 'board') SCREENS.board(arg);
+    else SCREENS[name]();
+    prompt(name === 'finduser' ? 'ID> ' : '> ');
+  }
+  var cur = { n: 'main' };
+  function back() {
+    var p = stack.pop();
+    if (!p) { go('main', null, false); return; }
+    cur = p;
+    if (p.n === 'post') SCREENS.post(p.a.p); else if (p.n === 'board') SCREENS.board(p.a); else SCREENS[p.n]();
+    prompt(p.n === 'finduser' ? 'ID> ' : '> ');
+  }
+  function showUser(id) {
+    id = id.toUpperCase().replace(/\s+/g, '');
+    var u = SB.users[id];
+    out([['', ''], ['[이용자 정보]', 'y'], [line('─'), 'c']]);
+    if (u) out(u); else out([['  ' + id + ' : 그런 ID는 없습니다.', 'r']]);
+    out([[line('─'), 'c']]);
+  }
+  function help() {
+    out([['', ''], ['[도움말]', 'y'],
+      '  번호      : 메뉴나 글을 고릅니다',
+      '  GO 이름   : 바로 가기 (GO 시나브로, GO 자료실, GO 소식)',
+      '  ID 아이디 : 이용자 정보 보기 (예: ID SYSOP)',
+      '  P         : 앞 화면으로',
+      '  T         : 주 메뉴로',
+      '  CLS       : 화면 지우기',
+      '  X         : 접속 끝']);
+  }
+
+  // ---------- 접속
+  function connect() {
+    cls(); stack = []; user = null; state = 'dial';
+    prompt('');
+    out([['AT&F', 'g'], ['OK', 'g'], ['ATDT 01420', 'g']], 250);
+    out([['', '']], 900);
+    out([['CONNECT 28800/ARQ/V34', 'w']], 600);
+    out(['', ['   *        .   ☆      .        *        .     ☆', 'y'],
+      ['     ┌──────────────────────────────┐', 'c'],
+      ['     │   새  벽  별  통  신   SAEBYEOK.NET    │', 'w'],
+      ['     │    새벽에도 깨어 있는 사람들의 별      │', 'c'],
+      ['     └──────────────────────────────┘', 'c'],
+      ['   .     ☆        .        *     .      ☆    .', 'y'], '',
+      ['  ※ 새벽별통신은 1999년 3월 31일 서비스를 마칩니다.', 'r'], '',
+      ['  처음 오신 분은 이용자 ID에 GUEST 라고 치세요.', 'g'], ''], 60);
+    setTimeout(function () { state = 'id'; prompt('이용자 ID : '); IN.focus(); }, 3200);
+  }
+  function hangup() {
+    out([['', ''], ['  새벽별통신을 이용해 주셔서 고맙습니다. 별이 지기 전에 또 오세요.', 'y'], ['', ''], ['NO CARRIER', 'w'], ['', ''], ['  (다시 접속하려면 엔터)', 'g']]);
+    state = 'off'; prompt('');
+  }
+
+  // ---------- 입력 처리
+  function handle(raw) {
+    var v = raw.trim(), V = v.toUpperCase();
+    if (state === 'off') { connect(); return; }
+    if (state === 'dial') return;
+    if (state === 'id') {
+      out([[ '이용자 ID : ' + v, 'w']]);
+      if (V === 'GUEST' || V === '손님') {
+        user = 'GUEST'; state = 'menu';
+        out(['', ['  GUEST 님, 어서 오세요. 손님은 읽기만 할 수 있습니다.', 'y'], '  마지막 접속: 처음 접속']);
+        go('main', null, false);
+      } else if (!v) {
+        prompt('이용자 ID : ');
+      } else if (SB.users[V]) {
+        loginId = V; state = 'pw'; prompt('비밀번호  : '); IN.type = 'password';
+      } else {
+        out([['  등록되지 않은 ID입니다. 손님은 GUEST 를 치세요.', 'r']]);
+      }
+      return;
+    }
+    if (state === 'pw') {
+      IN.type = 'text';
+      out([['비밀번호  : ********', 'w'], ['  비밀번호가 맞지 않습니다. (' + loginId + ')', 'r'], ['  다른 사람의 ID로 접속하는 것은 통신 예절에 어긋납니다. 손님은 GUEST.', 'g']]);
+      state = 'id'; prompt('이용자 ID : ');
+      return;
+    }
+    // 메뉴 상태
+    out([['> ' + v, 'w']], 0);
+    if (!v) { prompt(cur.n === 'finduser' ? 'ID> ' : '> '); return; }
+    if (V === 'X' || V === 'BYE' || V === 'QUIT' || (V === '0' && cur.n === 'main')) { hangup(); return; }
+    if (V === 'P') { back(); return; }
+    if (V === 'T' || V === 'TOP') { stack = []; go('main', null, false); return; }
+    if (V === 'H' || V === '?' || V === 'HELP') { help(); return; }
+    if (V === 'CLS') { cls(); return; }
+    var m = /^ID\s+(.+)$/i.exec(v);
+    if (m) { showUser(m[1]); return; }
+    m = /^GO\s+(.+)$/i.exec(v);
+    if (m) {
+      var g = m[1].replace(/\s+/g, '').toUpperCase();
+      if (/^(시나브로|SINA|SINABRO|시)$/.test(g)) go('sina');
+      else if (/^(자료실|FILE|FILES|PDS)$/.test(g)) go('files');
+      else if (/^(소식|NEWS|공지)$/.test(g)) go('news');
+      else if (/^(동호회|CLUB|CLUBS)$/.test(g)) go('clubs');
+      else if (/^(대화실|CHAT)$/.test(g)) go('chat');
+      else if (/^(이용자찾기|FIND|USER)$/.test(g)) go('finduser');
+      else if (/^(하드웨어사랑|HW|시네마천국|MOVIE|가요팬클럽연합|FAN)$/.test(g)) out([['  회원만 들어갈 수 있는 동호회입니다.', 'r']]);
+      else out([['  "' + m[1] + '" 이라는 곳은 없습니다. (GO 시나브로, GO 자료실 …)', 'r']]);
+      return;
+    }
+    var n = parseInt(v, 10), isNum = /^\d+$/.test(v);
+    switch (cur.n) {
+      case 'main':
+        if (n === 1) go('news'); else if (n === 2) go('clubs'); else if (n === 3) go('files');
+        else if (n === 4) go('finduser'); else if (n === 5) go('chat'); else bad();
+        return;
+      case 'news':
+        var nn = SB.news.filter(function (x) { return x.no === n; })[0];
+        if (nn) go('post', { p: { id: nn.by, nick: '', date: nn.date, title: nn.title, body: nn.body } }); else bad();
+        return;
+      case 'clubs':
+        var c = SB.clubs[n - 1];
+        if (!c) bad(); else if (!c.open) out([['  회원만 들어갈 수 있는 동호회입니다.', 'r']]); else go('sina');
+        return;
+      case 'sina':
+        if (SB.sina.boards[n - 1]) go('board', n - 1); else bad();
+        return;
+      case 'board':
+        var p = SB.sina.boards[cur.a].posts.filter(function (x) { return x.no === n; })[0];
+        if (p) go('post', { p: p }); else if (isNum) out([['  ' + n + '번 글은 지워졌거나 없습니다.', 'r']]); else bad();
+        return;
+      case 'files':
+        var f = SB.files[n - 1];
+        if (f) go('post', { p: { id: 'SYSOP', nick: f.name, date: f.date, title: f.title, body: f.body } }); else bad();
+        return;
+      case 'finduser':
+        showUser(v); prompt('ID> ');
+        return;
+      default:
+        bad();
+    }
+  }
+  function bad() { out([['  잘못된 명령입니다. (H: 도움말)', 'r']]); }
+
+  document.getElementById('f').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var v = IN.value; IN.value = '';
+    handle(v);
+  });
+  T.addEventListener('click', function () { if (!window.getSelection || !String(window.getSelection())) IN.focus(); });
+  Array.prototype.forEach.call(document.querySelectorAll('[data-k]'), function (b) {
+    b.addEventListener('click', function (e) { e.preventDefault(); if (state === 'menu') handle(b.getAttribute('data-k')); IN.focus(); });
+  });
+  connect();
+})();
+</script>
+<script src="../assets/common.js"></script>
+</body>
+</html>

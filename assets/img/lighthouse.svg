@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="240" viewBox="0 0 320 240">
+<defs><filter id="grain"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="7"/><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncA type="table" tableValues="0 0.18"/></feComponentTransfer><feComposite in2="SourceGraphic" operator="in"/><feBlend in="SourceGraphic" mode="multiply"/></filter><radialGradient id="vig" cx="0.5" cy="0.5" r="0.75"><stop offset="0.6" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity="0.45"/></radialGradient>
+<linearGradient id="s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1c2a55"/><stop offset="0.7" stop-color="#5a6fa0"/><stop offset="1" stop-color="#c9b8c8"/></linearGradient>
+<linearGradient id="beam" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff8c0" stop-opacity="0.7"/><stop offset="1" stop-color="#fff8c0" stop-opacity="0"/></linearGradient>
+</defs>
+<g filter="url(#grain)">
+<rect width="320" height="240" fill="url(#s)"/>
+<circle cx="250" cy="44" r="20" fill="#f4f0d8"/>
+<circle cx="250" cy="44" r="34" fill="none" stroke="#f4f0d8" stroke-width="5" opacity="0.25"/>
+<circle cx="250" cy="44" r="42" fill="none" stroke="#f4f0d8" stroke-width="2" opacity="0.15"/>
+<path d="M118 66 L320 30 L320 100Z" fill="url(#beam)"/>
+<rect y="176" width="320" height="64" fill="#142040"/>
+<path d="M0 180 q20 -3 40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0" fill="none" stroke="#9fb0d8" opacity="0.4"/>
+<path d="M40 240 L60 160 Q100 140 150 152 L190 176 L220 240Z" fill="#1a1a22"/>
+<path d="M104 152 L110 64 L126 64 L132 152Z" fill="#f0f0f0"/>
+<rect x="107" y="88" width="22" height="10" fill="#c22"/><rect x="106" y="118" width="24" height="10" fill="#c22"/>
+<rect x="104" y="56" width="28" height="10" fill="#333"/>
+<rect x="108" y="44" width="20" height="12" fill="#ffefa0"/>
+<path d="M104 44 L118 32 L132 44Z" fill="#333"/>
+<rect x="115" y="136" width="6" height="16" fill="#555"/>
+</g>
+<rect width="320" height="240" fill="url(#vig)"/>
+<text x="212" y="228" font-family="'Courier New',monospace" font-size="15" font-weight="bold" fill="#ff8a1a" opacity="0.9" style="letter-spacing:2px">'98 6 18</text>
+</svg>

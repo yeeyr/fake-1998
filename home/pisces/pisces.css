@@ -1,0 +1,28 @@
+body {
+  background: #dff3ff;
+  background-image:
+    radial-gradient(circle at 20% 110%, rgba(255,255,255,0.7) 0 3px, transparent 4px),
+    radial-gradient(circle at 70% 110%, rgba(255,255,255,0.6) 0 5px, transparent 6px),
+    radial-gradient(circle at 45% 110%, rgba(255,255,255,0.6) 0 2px, transparent 3px);
+  background-size: 180px 260px, 240px 320px, 140px 200px;
+  animation: bub 14s linear infinite;
+}
+@keyframes bub { from { background-position: 0 0, 0 0, 0 0; } to { background-position: 0 -260px, 0 -320px, 0 -200px; } }
+.aq { background: #fff; border: 3px double #4aa3d8; }
+.aq-head { background: linear-gradient(#2e86c1, #7fc8f0); color: #fff; padding: 8px 10px; }
+.aq-head h1 { margin: 0; font-size: 22px; font-family: "Batang", "바탕", serif; letter-spacing: 3px; text-shadow: 2px 2px 0 #1b4f72; }
+.aq-menu { background: #eaf7ff; border-right: 1px dashed #4aa3d8; padding: 8px; }
+.aq-menu a { display: block; padding: 3px 2px; text-decoration: none; }
+.aq-menu a:hover { background: #ffe; }
+.aq-menu a.on { font-weight: bold; color: #c0392b; }
+.aq-body { padding: 10px 14px; }
+.poem { font-family: "Batang", "바탕", serif; font-size: 14px; line-height: 2; margin: 10px 0 24px 10px; }
+.poem h3 { font-size: 15px; margin: 0 0 6px; color: #1b4f72; }
+.poem .date { font-size: 11px; color: #888; font-family: "Gulim", sans-serif; }
+.diary .d { border-bottom: 1px dashed #9cc; padding: 8px 0; }
+.diary .d b { color: #1b4f72; }
+.diary p { margin: 6px 0; line-height: 1.8; }
+.photo { display: inline-block; vertical-align: top; width: 330px; max-width: 100%; margin: 0 10px 14px 0; text-align: center; }
+.photo .frame { background: #fff; border: 1px solid #aaa; padding: 5px 5px 8px; box-shadow: 3px 3px 0 #9bc; }
+.photo .gone { width: 320px; max-width: 100%; height: 240px; background: repeating-linear-gradient(45deg, #eee 0 10px, #e4e4e4 10px 20px); display: flex; align-items: center; justify-content: center; color: #888; margin: 0 auto; }
+.foot { font-size: 11px; color: #4a7a99; text-align: center; padding: 6px; }

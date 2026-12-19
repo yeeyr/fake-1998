@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="240" viewBox="0 0 320 240">
+<defs><filter id="grain"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="7"/><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncA type="table" tableValues="0 0.18"/></feComponentTransfer><feComposite in2="SourceGraphic" operator="in"/><feBlend in="SourceGraphic" mode="multiply"/></filter><radialGradient id="vig" cx="0.5" cy="0.5" r="0.75"><stop offset="0.6" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity="0.45"/></radialGradient></defs>
+<g filter="url(#grain)">
+<rect width="320" height="240" fill="#c9c2b0"/>
+<rect y="150" width="320" height="90" fill="#8f8a7c"/>
+<rect x="0" y="60" width="320" height="90" fill="#b0a890"/>
+<path d="M0 60 L320 60" stroke="#6a6250" stroke-width="3"/>
+<g fill="#2a2420"><ellipse cx="80" cy="170" rx="26" ry="16"/><circle cx="60" cy="152" r="13"/><path d="M50 144 l3 -12 l7 8z M62 141 l8 -10 l1 12z"/><path d="M104 170 q20 -10 14 -30" stroke="#2a2420" stroke-width="6" fill="none"/></g>
+<g fill="#e09a50"><ellipse cx="190" cy="176" rx="24" ry="14"/><circle cx="210" cy="160" r="12"/><path d="M202 152 l2 -12 l7 9z M214 150 l7 -10 l2 12z"/></g>
+<g fill="#eee"><ellipse cx="262" cy="182" rx="20" ry="12"/><circle cx="246" cy="168" r="11"/><path d="M238 162 l2 -11 l7 8z M250 160 l6 -9 l2 11z"/></g>
+<circle cx="58" cy="150" r="2" fill="#ffd400"/><circle cx="64" cy="150" r="2" fill="#ffd400"/>
+<text x="14" y="40" font-family="Gulim,sans-serif" font-size="13" fill="#3a3020">선창 고양이 삼총사</text>
+</g>
+<rect width="320" height="240" fill="url(#vig)"/>
+<text x="212" y="228" font-family="'Courier New',monospace" font-size="15" font-weight="bold" fill="#ff8a1a" opacity="0.9" style="letter-spacing:2px">'98 9 30</text>
+</svg>
