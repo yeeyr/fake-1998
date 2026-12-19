@@ -115,5 +115,7 @@ hr { border: 0; border-top: 1px solid #999; border-bottom: 1px solid #fff; }
   .small { font-size: 12px; }
   .stack, .stack > tbody, .stack > tbody > tr, .stack > tbody > tr > td { display: block; width: auto !important; }
   .hide-m { display: none !important; }
+  .reorder > tbody > tr { display: flex !important; flex-direction: column; }
+  .reorder .main { order: -1; }
   .fb .label { display: none; }
 }
