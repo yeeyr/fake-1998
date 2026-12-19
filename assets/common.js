@@ -197,6 +197,26 @@
     return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; });
   };
 
+  // 1998 느낌 경고창 (브라우저 alert 대신)
+  F98.alert = function (msg) {
+    var old = document.getElementById('f98dlg'); if (old) old.parentNode.removeChild(old);
+    var d = el('div', { id: 'f98dlg', role: 'alertdialog', 'aria-modal': 'true' });
+    d.style.cssText = 'position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,0.15)';
+    d.innerHTML = '<div style="background:#c0c0c0;border:2px outset #fff;min-width:260px;max-width:90vw;font:12px Gulim,굴림,Dotum,sans-serif;color:#000;box-shadow:2px 2px 0 #000">' +
+      '<div style="background:linear-gradient(90deg,#000080,#1084d0);color:#fff;font-weight:bold;padding:3px 6px">Microsoft Internet Explorer</div>' +
+      '<div style="padding:14px 16px;display:flex;gap:12px;align-items:flex-start"><span style="display:inline-block;width:28px;height:28px;border-radius:50%;background:#ffd400;border:2px solid #000;text-align:center;font:bold 18px/28px Arial;flex:none">!</span>' +
+      '<div style="white-space:pre-wrap;line-height:1.6">' + F98.esc(String(msg)) + '</div></div>' +
+      '<div style="text-align:center;padding:0 0 12px"><a href="#" class="btn98" id="f98ok" style="min-width:60px;text-align:center">확인</a></div></div>';
+    document.body.appendChild(d);
+    var ok = document.getElementById('f98ok');
+    function close(e) { if (e) e.preventDefault(); if (d.parentNode) d.parentNode.removeChild(d); document.removeEventListener('keydown', key); }
+    function key(e) { if (e.key === 'Enter' || e.key === 'Escape') close(e); }
+    ok.addEventListener('click', close);
+    document.addEventListener('keydown', key);
+    ok.focus();
+  };
+  window.alert = F98.alert;
+
   function init() { buildBar(); counters(); trail(); bgm(); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();
